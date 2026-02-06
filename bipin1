@@ -1,0 +1,281 @@
+import React, { useState } from 'react';
+import { Search, MapPin, Bed, Bath, Square, Menu, X, ArrowRight, Home, Key, DollarSign } from 'lucide-react';
+
+// --- Components ---
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav className="bg-white shadow-sm fixed w-full z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
+          <div className="flex items-center">
+            <Home className="h-8 w-8 text-blue-600" />
+            <span className="ml-2 text-xl font-bold text-gray-900">EstatePrime</span>
+          </div>
+          
+          {/* Desktop Menu */}
+          <div className="hidden md:flex space-x-8">
+            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium">Buy</a>
+            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium">Rent</a>
+            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium">Sell</a>
+            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium">Agents</a>
+          </div>
+          <div className="hidden md:flex items-center space-x-4">
+            <button className="text-gray-900 font-medium">Log In</button>
+            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+              Sign Up
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden bg-white border-t">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Buy</a>
+            <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Rent</a>
+            <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Sell</a>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+const HeroSection = () => {
+  return (
+    <div className="relative pt-16 pb-32 flex content-center items-center justify-center min-h-[85vh]">
+      {/* Background Image */}
+      <div 
+        className="absolute top-0 w-full h-full bg-center bg-cover"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600596542815-e25fa87513ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')" }}
+      >
+        <span className="w-full h-full absolute opacity-50 bg-black"></span>
+      </div>
+
+      <div className="container relative mx-auto px-4">
+        <div className="items-center flex flex-wrap">
+          <div className="w-full lg:w-8/12 px-4 ml-auto mr-auto text-center">
+            <h1 className="text-white font-bold text-5xl leading-tight mb-6">
+              Find Your Dream Home <br /> Without the Hassle
+            </h1>
+            <p className="mt-4 text-lg text-gray-200 mb-10">
+              Explore thousands of listings including homes, apartments, and luxury suites across the country.
+            </p>
+            
+            {/* Search Bar */}
+            <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col md:flex-row gap-4 max-w-4xl mx-auto">
+              <div className="flex-grow flex items-center border-b md:border-b-0 md:border-r border-gray-200 px-2">
+                <MapPin className="text-gray-400 h-5 w-5 mr-2" />
+                <input 
+                  type="text" 
+                  placeholder="City, Neighborhood, or ZIP" 
+                  className="w-full p-2 outline-none text-gray-700"
+                />
+              </div>
+              <div className="flex-grow flex items-center border-b md:border-b-0 md:border-r border-gray-200 px-2">
+                <Home className="text-gray-400 h-5 w-5 mr-2" />
+                <select className="w-full p-2 outline-none text-gray-700 bg-white">
+                  <option>Property Type</option>
+                  <option>House</option>
+                  <option>Apartment</option>
+                  <option>Condo</option>
+                </select>
+              </div>
+              <button className="bg-blue-600 text-white md:w-auto w-full px-8 py-3 rounded-md font-semibold hover:bg-blue-700 transition flex items-center justify-center">
+                <Search className="h-5 w-5 mr-2" /> Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PropertyCard = ({ image, price, title, address, beds, baths, sqft }) => (
+  <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+    <div className="relative">
+      <img src={image} alt={title} className="h-64 w-full object-cover" />
+      <span className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">
+        For Sale
+      </span>
+    </div>
+    <div className="p-6">
+      <div className="flex justify-between items-center mb-2">
+        <h3 className="text-2xl font-bold text-blue-600">{price}</h3>
+      </div>
+      <h4 className="text-lg font-semibold text-gray-900 mb-1">{title}</h4>
+      <p className="text-gray-500 text-sm flex items-center mb-4">
+        <MapPin className="h-4 w-4 mr-1" /> {address}
+      </p>
+      
+      <div className="border-t border-gray-100 pt-4 flex justify-between text-gray-600 text-sm">
+        <div className="flex items-center">
+          <Bed className="h-4 w-4 mr-1 text-blue-500" />
+          <span>{beds} Beds</span>
+        </div>
+        <div className="flex items-center">
+          <Bath className="h-4 w-4 mr-1 text-blue-500" />
+          <span>{baths} Baths</span>
+        </div>
+        <div className="flex items-center">
+          <Square className="h-4 w-4 mr-1 text-blue-500" />
+          <span>{sqft} sqft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const Features = () => (
+  <section className="py-20 bg-gray-50">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-16">
+        <h2 className="text-3xl font-bold text-gray-900">How It Works</h2>
+        <p className="mt-4 text-gray-600">Simplifying the real estate process for everyone.</p>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { icon: <Home className="h-10 w-10 text-white" />, title: "Buy a Home", desc: "Find your place with an immersive photo experience and the most listings.", color: "bg-blue-500" },
+          { icon: <DollarSign className="h-10 w-10 text-white" />, title: "Sell a Home", desc: "We navigate you through the selling process for a seamless experience.", color: "bg-green-500" },
+          { icon: <Key className="h-10 w-10 text-white" />, title: "Rent a Home", desc: "We are creating a seamless online experience for renting your next home.", color: "bg-purple-500" }
+        ].map((feature, idx) => (
+          <div key={idx} className="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition text-center border border-gray-100">
+            <div className={${feature.color} w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg}>
+              {feature.icon}
+            </div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
+            <p className="text-gray-600 mb-6">{feature.desc}</p>
+            <a href="#" className="text-blue-600 font-semibold flex items-center justify-center hover:underline">
+              Learn More <ArrowRight className="h-4 w-4 ml-1" />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const ListingSection = () => {
+  const properties = [
+    {
+      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+      price: "$850,000",
+      title: "Modern Family Home",
+      address: "123 Beverly Hill, Los Angeles, CA",
+      beds: 4,
+      baths: 3,
+      sqft: "2,500"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+      price: "$1,200,000",
+      title: "Luxury Villa",
+      address: "45 Palm Springs, Miami, FL",
+      beds: 5,
+      baths: 4.5,
+      sqft: "4,200"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1453&q=80",
+      price: "$620,000",
+      title: "Urban Apartment",
+      address: "789 Downtown St, New York, NY",
+      beds: 2,
+      baths: 2,
+      sqft: "1,150"
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-end mb-12">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-900">Featured Properties</h2>
+            <p className="mt-2 text-gray-600">Handpicked properties for you.</p>
+          </div>
+          <a href="#" className="hidden md:flex items-center text-blue-600 font-semibold hover:underline">
+            View All Properties <ArrowRight className="h-4 w-4 ml-1" />
+          </a>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {properties.map((prop, idx) => (
+            <PropertyCard key={idx} {...prop} />
+          ))}
+        </div>
+        
+        <div className="mt-12 text-center md:hidden">
+          <button className="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition">
+            View All Properties
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => (
+  <footer className="bg-gray-900 text-white py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div className="flex items-center mb-4">
+          <Home className="h-6 w-6 text-blue-500" />
+          <span className="ml-2 text-xl font-bold">EstatePrime</span>
+        </div>
+        <p className="text-gray-400 text-sm">
+          Making your real estate journey smooth, transparent, and enjoyable.
+        </p>
+      </div>
+      <div>
+        <h4 className="font-bold mb-4">Quick Links</h4>
+        <ul className="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" className="hover:text-white">Home</a></li>
+          <li><a href="#" className="hover:text-white">Listings</a></li>
+          <li><a href="#" className="hover:text-white">Agents</a></li>
+          <li><a href="#" className="hover:text-white">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold mb-4">Legal</h4>
+        <ul className="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" className="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold mb-4">Newsletter</h4>
+        <div className="flex">
+          <input type="email" placeholder="Your email" className="p-2 rounded-l-md w-full text-gray-900 outline-none" />
+          <button className="bg-blue-600 px-4 rounded-r-md hover:bg-blue-700">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+);
+
+// --- Main App Component ---
+export default function RealEstateLanding() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <HeroSection />
+      <Features />
+      <ListingSection />
+      <Footer />
+    </div>
+  );
+}
